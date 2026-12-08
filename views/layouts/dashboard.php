@@ -44,6 +44,8 @@ $directoryAsset = Yii::$app->assetManager->getPublishedUrl('@vendor/almasaeed201
 
 </div>
 
+<?= $this->render('partials/_ux.php') ?>
+
 <?php $this->endBody() ?>
 </body>
 </html>

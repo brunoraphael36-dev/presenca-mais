@@ -28,9 +28,24 @@ use yii\helpers\Url;
         <div class="navbar-custom-menu">
 
             <ul class="nav navbar-nav">
+                <li data-mostrar-dicas style="display:none">
+                    <a href="#" title="Mostrar novamente as dicas ocultadas">
+                        <i class="fa fa-lightbulb-o"></i> <span class="hidden-xs">Mostrar dicas</span>
+                    </a>
+                </li>
                 <li>
-                    <a href="<?= Url::to(['/admin/logout']) ?>">
-                        <i class='glyphicon glyphicon-log-out'></i>
+                    <a href="#" data-abrir-guia title="Guia rápido de uso">
+                        <i class="fa fa-question-circle"></i> <span class="hidden-xs">Ajuda</span>
+                    </a>
+                </li>
+                <?php if (!Yii::$app->user->isGuest): ?>
+                    <li class="header-usuario hidden-xs">
+                        <span><i class="fa fa-user-circle"></i> <?= Html::encode(Yii::$app->user->identity->username) ?></span>
+                    </li>
+                <?php endif; ?>
+                <li>
+                    <a href="<?= Url::to(['/admin/logout']) ?>" title="Sair">
+                        <i class='glyphicon glyphicon-log-out'></i> <span class="hidden-xs">Sair</span>
                     </a>
                 </li>
             </ul>

@@ -21,14 +21,20 @@ class DashboardAsset extends AssetBundle
     public $baseUrl = '@web';
     public $css = [
         'css/dashboard.css',
+        'css/ux.css',
     ];
     public $cssOptions = [
         'appendTimestamp' => true,
     ];
     public $js = [
+        'js/ux.js',
+    ];
+    public $jsOptions = [
+        'appendTimestamp' => true,
     ];
     public $depends = [
         'yii\web\YiiAsset',
+        'yii\bootstrap\BootstrapPluginAsset',
         'app\assets\BootstrapCustomAsset',
     ];
 }

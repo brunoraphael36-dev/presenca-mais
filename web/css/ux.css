@@ -1,0 +1,510 @@
+/* =====================================================================
+   Presença+ — usabilidade (avaliação heurística de Nielsen)
+   Carregado depois de dashboard.css.
+   ===================================================================== */
+
+/* ---------- H8: contraste WCAG AA (texto branco >= 4.5:1) ---------- */
+/* Verde da marca escurecido: #54bd30 tinha 2,4:1; #2f7d1f tem 5,2:1 */
+.btn-danger,
+.btn-danger:active,
+.btn-danger.active,
+.open > .dropdown-toggle.btn-danger {
+    color: #fff;
+    background-color: #2f7d1f;
+    border-color: #276a19;
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active:hover,
+.btn-danger:active:focus {
+    color: #fff;
+    background-color: #246b17;
+    border-color: #1d5712;
+}
+
+.btn-danger[disabled],
+.btn-danger.disabled {
+    background-color: #2f7d1f;
+    border-color: #276a19;
+    opacity: .6;
+}
+
+.btn-perigo,
+.btn-perigo:focus {
+    color: #fff;
+    background-color: #c0392b;
+    border-color: #a93226;
+}
+
+.btn-perigo:hover {
+    color: #fff;
+    background-color: #a93226;
+    border-color: #922b21;
+}
+
+.label-success { background-color: #1e7e34; }
+.label-info    { background-color: #1f6f8b; }
+.label-warning { background-color: #8a5a00; }
+.label-danger  { background-color: #c0392b; }
+.label-default { background-color: #5d6d7e; }
+
+.progress-bar-success { background-color: #1e7e34; }
+.progress-bar-info    { background-color: #1f6f8b; }
+.progress-bar-warning { background-color: #8a5a00; }
+.progress-bar-danger  { background-color: #c0392b; }
+
+.text-muted,
+.help-block {
+    color: #636b75; /* 5,6:1 sobre branco (antes #777, 4,5:1) */
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+.btn:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 2px;
+}
+
+/* ---------- H8: espaçamento e alinhamento padronizados ---------- */
+.content-header > h1 {
+    font-weight: 600;
+}
+
+.panel > .panel-heading {
+    font-size: 15px;
+}
+
+.acoes-topo {
+    padding-bottom: 9px;
+}
+
+.acoes-topo .btn {
+    margin: 0 6px 6px 0;
+}
+
+.form-filtro .form-group {
+    margin-bottom: 12px;
+}
+
+.filtro-acoes .btn {
+    margin-right: 6px;
+}
+
+.filtro-acoes--inline .control-label {
+    display: block;
+}
+
+.filtro-nota {
+    margin: 4px 0 0;
+}
+
+.filtro-carregando {
+    margin-left: 8px;
+    color: #636b75;
+}
+
+.filtro-restaurado {
+    float: right;
+    font-size: 12px;
+    font-weight: normal;
+    color: #636b75;
+}
+
+.form-rodape {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-rodape--fixo {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin: 0 0 20px;
+    z-index: 5;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, .05);
+}
+
+.campo-alinhado {
+    padding-top: 25px;
+}
+
+.painel-titulo-acao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.obrigatorio {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+/* ---------- H2/H4/H6: tabelas padronizadas ---------- */
+.tabela-padrao > thead > tr > th,
+.tabela-padrao > tbody > tr > td {
+    vertical-align: middle;
+}
+
+.tabela-padrao th.num,
+.tabela-padrao td.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.col-acoes {
+    width: 90px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.col-acoes .btn + .btn {
+    margin-left: 4px;
+}
+
+.codigo-secundario {
+    display: block;
+    color: #636b75;
+    font-size: 12px;
+}
+
+.selo-presenca {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.selo-presenca--presente    { background: #e3f6ea; color: #1b6b35; }
+.selo-presenca--faltou      { background: #fdecea; color: #a5281b; }
+.selo-presenca--justificada { background: #fef3e0; color: #7a4d00; }
+.selo-presenca--sem         { background: #eef1f4; color: #4d5a67; }
+
+.elegibilidade-selo {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 7px;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.lista-vinculos .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ---------- H10: dicas rápidas ---------- */
+.dica-rapida {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    background: #eef6fc;
+    border: 1px solid #cfe3f3;
+    border-left: 4px solid #1f6f8b;
+    border-radius: 4px;
+    padding: 10px 40px 10px 14px;
+    margin-bottom: 15px;
+    color: #1f2d3d;
+}
+
+.dica-rapida__icone {
+    font-size: 20px;
+    color: #1f6f8b;
+    margin-top: 2px;
+}
+
+.dica-rapida ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+
+.dica-rapida__fechar {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    border: 0;
+    font-size: 22px;
+    line-height: 1;
+    color: #4d5a67;
+    padding: 2px 6px;
+}
+
+.dica-rapida__fechar:hover {
+    color: #000;
+}
+
+kbd {
+    background: #f4f4f4;
+    color: #1f2d3d;
+    border: 1px solid #c9c9c9;
+    border-bottom-width: 2px;
+    box-shadow: none;
+    font-size: 11px;
+    padding: 1px 5px;
+}
+
+/* ---------- H10: guia inicial ---------- */
+.guia-passos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.guia-passos > li {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid #eee;
+}
+
+.guia-passos > li:first-child {
+    border-top: 0;
+}
+
+.guia-passos p {
+    margin: 2px 0 4px;
+}
+
+.guia-passos__num,
+.passo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #082b49;
+    color: #fff;
+    font-weight: 700;
+}
+
+.passo {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    margin-right: 6px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.main-header .navbar-custom-menu .header-usuario > span {
+    display: block;
+    padding: 15px 10px;
+    color: #cfe0ee;
+}
+
+/* ---------- H5: janela de confirmação ---------- */
+.ux-confirmacao__cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.ux-confirmacao__icone {
+    font-size: 24px;
+    color: #c0392b;
+}
+
+.ux-confirmacao__titulo {
+    margin: 0;
+    font-weight: 600;
+}
+
+.ux-confirmacao__mensagem {
+    margin: 0;
+}
+
+/* ---------- H1/H9: estados vazios e mensagens ---------- */
+.estado-vazio {
+    text-align: center;
+    padding: 30px 15px;
+    color: #4d5a67;
+}
+
+.estado-vazio__icone {
+    font-size: 40px;
+    color: #9aa7b4;
+    margin-bottom: 8px;
+}
+
+.estado-vazio h4 {
+    font-weight: 600;
+    color: #1f2d3d;
+}
+
+.estado-vazio__lista {
+    display: inline-block;
+    text-align: left;
+    color: #a5281b;
+}
+
+.alert-compacto {
+    margin: 0;
+    padding: 8px 12px;
+}
+
+.indicador-alteracoes {
+    color: #8a5a00;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.indicador-alteracoes .fa {
+    font-size: 9px;
+    vertical-align: 2px;
+}
+
+/* ---------- Chamada (registrar presença) ---------- */
+.chamada__cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chamada__grupo {
+    margin-left: 10px;
+    color: #4d5a67;
+}
+
+.chamada__barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    background: #fafbfc;
+}
+
+.chamada__rotulo {
+    color: #4d5a67;
+    margin-right: 4px;
+}
+
+.chamada__resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: #4d5a67;
+}
+
+.resumo-item strong { font-size: 16px; color: #1f2d3d; }
+.resumo-item--presente strong    { color: #1b6b35; }
+.resumo-item--faltou strong      { color: #a5281b; }
+.resumo-item--justificada strong { color: #7a4d00; }
+
+.chamada__tabela {
+    margin-bottom: 0;
+}
+
+.chamada__tabela > tbody > tr > td {
+    vertical-align: middle;
+}
+
+.chamada__tabela .col-num {
+    width: 40px;
+    color: #636b75;
+    text-align: right;
+}
+
+.chamada__linha:focus {
+    outline: none;
+    background: #fff8e1 !important;
+    box-shadow: inset 3px 0 0 #f0b429;
+}
+
+.chamada__linha.is-alterada > td:first-child {
+    box-shadow: inset 3px 0 0 #8a5a00;
+}
+
+.chamada__opcoes {
+    display: inline-flex;
+    border: 1px solid #ccd3da;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.opcao {
+    background: #fff;
+    border: 0;
+    border-left: 1px solid #ccd3da;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #4d5a67;
+}
+
+.opcao:first-child {
+    border-left: 0;
+}
+
+.opcao:hover {
+    background: #f3f5f8;
+}
+
+.opcao.is-ativo.opcao--presente    { background: #1e7e34; color: #fff; }
+.opcao.is-ativo.opcao--faltou      { background: #c0392b; color: #fff; }
+.opcao.is-ativo.opcao--justificada { background: #8a5a00; color: #fff; }
+
+.chamada__justificativa {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #7a4d00;
+}
+
+.chamada__rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: #f5f5f5;
+}
+
+.chamada__mensagem {
+    flex: 1 1 260px;
+}
+
+.chamada__botoes .btn {
+    margin-left: 6px;
+}
+
+@media (max-width: 767px) {
+    .opcao {
+        padding: 6px 8px;
+    }
+
+    .chamada__grupo {
+        display: block;
+        margin: 4px 0 0;
+    }
+
+    .filtro-restaurado {
+        float: none;
+        display: block;
+        margin-top: 4px;
+    }
+}
