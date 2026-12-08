@@ -1,0 +1,163 @@
+/* Elegibilidade dos participantes */
+
+.elegibilidade-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.elegibilidade-filtro .form-group {
+    margin-bottom: 0;
+    min-width: 200px;
+}
+
+.elegibilidade-regras {
+    margin: 14px 0 0;
+    font-size: 13px;
+}
+
+/* Cartões clicáveis */
+a.elegibilidade-kpi {
+    color: inherit;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: box-shadow .15s, border-color .15s;
+}
+
+a.elegibilidade-kpi:hover,
+a.elegibilidade-kpi:focus {
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+a.elegibilidade-kpi.is-active {
+    border-color: #082b49;
+}
+
+/* Listas de atenção e destaques */
+.elegibilidade-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+.elegibilidade-lista > li {
+    padding: 12px 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.elegibilidade-lista > li:first-child {
+    border-top: 0;
+}
+
+.elegibilidade-lista__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.elegibilidade-lista__topo small {
+    display: block;
+}
+
+.elegibilidade-pct {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.elegibilidade-motivos {
+    margin: 6px 0;
+    padding-left: 18px;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.elegibilidade-motivos--ok {
+    color: #1e8449;
+}
+
+.elegibilidade-lista__rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: #777;
+}
+
+.elegibilidade-vazio {
+    padding: 24px 15px;
+    margin: 0;
+    color: #888;
+    text-align: center;
+}
+
+/* Selo de situação */
+.elegibilidade-selo {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 7px;
+    white-space: nowrap;
+    cursor: help;
+}
+
+/* Tabela */
+.elegibilidade-tabela > thead > tr > th,
+.elegibilidade-tabela > thead > tr > th.num {
+    vertical-align: bottom;
+    white-space: normal;
+}
+
+/* "Registros" = Pres. + Faltas + Just.: só em telas largas */
+@media (max-width: 1199px) {
+    .elegibilidade-tabela .col-registros {
+        display: none;
+    }
+}
+
+.elegibilidade-tabela > tbody > tr > td:first-child {
+    min-width: 190px;
+}
+
+.elegibilidade-tabela small {
+    white-space: nowrap;
+}
+
+.elegibilidade-tabela th.col-freq {
+    width: 16%;
+    min-width: 120px;
+}
+
+/* Linhas da tabela */
+.elegibilidade-linha--atencao > td:first-child {
+    box-shadow: inset 3px 0 0 #e74c3c;
+}
+
+.elegibilidade-linha--destaque > td:first-child {
+    box-shadow: inset 3px 0 0 #27ae60;
+}
+
+/* Contador no menu lateral */
+.sidebar-menu .label-atencao {
+    background: #e74c3c;
+    margin-right: 4px;
+}
+
+@media print {
+    .elegibilidade-filtro {
+        display: none !important;
+    }
+
+    .elegibilidade-lista {
+        max-height: none;
+        overflow: visible;
+    }
+}
