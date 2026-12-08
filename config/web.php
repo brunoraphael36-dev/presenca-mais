@@ -48,6 +48,19 @@ $config = [
             'enableAutoLogin' => true,
             'loginUrl' => ['site/login'],
         ],
+        // Sessão do Portal do Participante, isolada da sessão administrativa.
+        'participante' => [
+            'class' => 'yii\web\User',
+            'identityClass' => 'app\models\ParticipanteIdentity',
+            'enableAutoLogin' => true,
+            'loginUrl' => ['/portal/auth/login'],
+            'idParam' => '__participante_id',
+            'authKeyParam' => '__participante_authKey',
+            'absoluteAuthTimeoutParam' => '__participante_absoluteExpire',
+            'authTimeoutParam' => '__participante_expire',
+            'returnUrlParam' => '__participante_returnUrl',
+            'identityCookie' => ['name' => '_participanteIdentity', 'httpOnly' => true],
+        ],
         'errorHandler' => [
             'errorAction' => 'site/error',
         ],
@@ -77,6 +90,10 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'portal'                 => 'portal/default/index',
+                'portal/login'           => 'portal/auth/login',
+                'portal/logout'          => 'portal/auth/logout',
+                'portal/<action:[\w-]+>' => 'portal/default/<action>',
                 'admin/login'  => 'site/login',
                 'admin/logout' => 'site/logout',
                 'admin/<module:\w+>/<controller:\w+>/<action:\w+>' => '<module>/<controller>/<action>',

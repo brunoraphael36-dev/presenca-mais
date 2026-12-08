@@ -52,6 +52,8 @@ class SiteController extends Controller
 
     public function actionLogin()
     {
+        $this->layout = '/acesso';
+
         if (!Yii::$app->user->isGuest) {
             return $this->redirect(['admin/frequencia/default/index']);
         }

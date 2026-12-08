@@ -10,8 +10,14 @@ CREATE TABLE IF NOT EXISTS "Participante" (
     nome VARCHAR(255) NOT NULL,
     matricula VARCHAR(50) NOT NULL UNIQUE,
     "grupoId" INTEGER NOT NULL REFERENCES "Grupo"(id),
-    idade INTEGER NOT NULL
+    idade INTEGER NOT NULL,
+    password_hash VARCHAR(255),
+    auth_key VARCHAR(32)
 );
+
+-- Bancos criados antes do Portal do Participante
+ALTER TABLE "Participante" ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255);
+ALTER TABLE "Participante" ADD COLUMN IF NOT EXISTS auth_key VARCHAR(32);
 
 CREATE TABLE IF NOT EXISTS "Presenca" (
     id SERIAL PRIMARY KEY,
@@ -61,6 +67,12 @@ ON CONFLICT (id) DO UPDATE SET
     matricula = EXCLUDED.matricula,
     "grupoId" = EXCLUDED."grupoId",
     idade = EXCLUDED.idade;
+
+-- Acesso demo ao Portal do Participante: registro DEMO-001 / senha participante123
+UPDATE "Participante"
+SET password_hash = '$2y$10$4pE20DMTw3AJ4IgOBApebOO/lUmAdlqqPAl.HXXgjc8UGbyIq/Zu.',
+    auth_key = 'demo-participante-auth-key-0001'
+WHERE matricula = 'DEMO-001';
 
 INSERT INTO "Presenca" (id, matricula, data, presenca, justificativa, "grupoId") VALUES
     (1, 'DEMO-001', CURRENT_DATE - 7, 1, NULL, 1),
