@@ -75,4 +75,12 @@ class Presenca extends \yii\db\ActiveRecord
     {
         return $this->hasOne(\app\models\Grupo::class, ['id' => 'grupoId']);
     }
+
+    /**
+     * @return \yii\db\ActiveQuery Participante dono do registro (pela matrícula)
+     */
+    public function getParticipante()
+    {
+        return $this->hasOne(\app\models\Participante::class, ['matricula' => 'matricula']);
+    }
 }

@@ -18,9 +18,21 @@ class GrupoForm extends Model
     public function rules()
     {
         return [
-            [['descricao'], 'required'],
-            [['descricao'], 'string', 'max' => 255],
+            [['descricao'], 'trim'],
+            [['descricao'], 'required', 'message' => 'Informe o nome do grupo.'],
+            [['descricao'], 'string', 'min' => 3, 'max' => 255],
+            [['descricao'], 'validarDuplicidade'],
         ];
+    }
+
+    /**
+     * Impede dois grupos com o mesmo nome (ignora maiúsculas e espaços nas pontas).
+     */
+    public function validarDuplicidade($attribute)
+    {
+        if (Grupo::descricaoDuplicada($this->$attribute, $this->id)) {
+            $this->addError($attribute, 'Já existe um grupo chamado "' . $this->$attribute . '".');
+        }
     }
 
     /**
@@ -30,7 +42,7 @@ class GrupoForm extends Model
     {
         return [
             'id' => 'Grupo',
-            'descricao' => 'Descrição',
+            'descricao' => 'Nome do grupo',
         ];
     }
 
@@ -85,7 +97,7 @@ class GrupoForm extends Model
         $this->id = $id;
         $model = Grupo::findOne($id);
         if (empty($model)) {
-            throw new \UnexpectedValueException("Grupo não encontrado.");
+            throw new \yii\web\NotFoundHttpException('Grupo não encontrado. Ele pode ter sido excluído.');
         }
         $this->attributes = $model->attributes;
 

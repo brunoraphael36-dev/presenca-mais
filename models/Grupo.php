@@ -42,6 +42,29 @@ class Grupo extends \yii\db\ActiveRecord
         ];
     }
 
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getParticipantes()
+    {
+        return $this->hasMany(Participante::class, ['grupoId' => 'id'])->orderBy(['nome' => SORT_ASC]);
+    }
+
+    /**
+     * Existe outro grupo com a mesma descrição (sem diferenciar maiúsculas/espaços)?
+     */
+    public static function descricaoDuplicada($descricao, $ignorarId = null)
+    {
+        $q = static::find()->where(new \yii\db\Expression(
+            'LOWER(TRIM([[descricao]])) = :descricao',
+            [':descricao' => mb_strtolower(trim((string)$descricao), 'UTF-8')]
+        ));
+        if ($ignorarId) {
+            $q->andWhere(['<>', 'id', (int)$ignorarId]);
+        }
+        return $q->exists();
+    }
+
     public function fields()
     {
         return [

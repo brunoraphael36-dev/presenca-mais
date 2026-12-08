@@ -1,31 +1,20 @@
 <?php
 
+use app\components\helpers\UxHelper;
 use kartik\form\ActiveForm;
-use yii\helpers\Html;
 
 /* @var $model \app\modules\grupo\models\GrupoSearch */
-
-$params = Yii::$app->request->queryParams;
 ?>
 
 <?php $form = ActiveForm::begin([
     'action' => ['index'],
-    'method' => 'get'
+    'method' => 'get',
+    'options' => ['class' => 'form-filtro'],
 ]) ?>
-<br>
 <div class="row">
     <div class="col-md-6">
-        <?= $form->field($model, 'descricao')->textInput()->label('Descrição') ?>
+        <?= $form->field($model, 'descricao')->textInput(['placeholder' => 'Ex.: Aventura'])->label('Nome do grupo') ?>
     </div>
 </div>
-<div class="row">
-    <div class="col-md-12">
-        <div class="form-group">
-            <?= Html::submitButton('<i class="fa fa-search-plus"></i> Filtrar', ['class' => 'btn btn-danger']) ?>
-            <?php if (!empty($params)) {
-                echo Html::a('<i class="fa fa-refresh"></i> Limpar Filtro', ['index'], ['class' => 'btn btn-default']);
-            } ?>
-        </div>
-    </div>
-</div>
+<?= UxHelper::botoesFiltro() ?>
 <?php ActiveForm::end() ?>

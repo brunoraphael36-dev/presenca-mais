@@ -38,7 +38,8 @@ class ParticipanteSearch extends Participante
      */
     public function search($params)
     {
-        $query = Participante::find()->orderBy(['nome' => SORT_DESC]);
+        // Ordem alfabética (antes estava de Z para A)
+        $query = Participante::find()->with('grupo')->orderBy(['nome' => SORT_ASC]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -54,7 +55,11 @@ class ParticipanteSearch extends Participante
             'grupoId' => $this->grupoId,
         ]);
 
-        $query->andFilterWhere(['ilike', 'nome', $this->nome]);
+        // O campo "nome" do filtro aceita nome ou número de registro
+        if ($this->nome !== null && trim($this->nome) !== '') {
+            $termo = trim($this->nome);
+            $query->andWhere(['or', ['ilike', 'nome', $termo], ['ilike', 'matricula', $termo]]);
+        }
 
         return $dataProvider;
     }

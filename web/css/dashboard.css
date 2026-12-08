@@ -101,3 +101,17 @@ a:hover,
 a:focus {
     color: #082b49;
 }
+
+/* Botão de exportação Excel */
+.btn-excel {
+    background-color: #1d6f42;
+    border-color: #185c37;
+    color: #fff;
+}
+
+.btn-excel:hover,
+.btn-excel:focus {
+    background-color: #185c37;
+    border-color: #134a2c;
+    color: #fff;
+}

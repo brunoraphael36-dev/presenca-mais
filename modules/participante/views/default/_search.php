@@ -1,42 +1,30 @@
 <?php
 
+use app\components\helpers\UxHelper;
 use kartik\form\ActiveForm;
-use yii\helpers\Html;
-use yii\helpers\ArrayHelper;
 use kartik\select2\Select2;
+use yii\helpers\ArrayHelper;
 
 /* @var $model \app\modules\participante\models\ParticipanteSearch */
-
-$params = Yii::$app->request->queryParams;
+/* @var $grupos app\models\Grupo[] */
 ?>
 
 <?php $form = ActiveForm::begin([
     'action' => ['index'],
-    'method' => 'get'
+    'method' => 'get',
+    'options' => ['class' => 'form-filtro'],
 ]) ?>
-<br>
 <div class="row">
     <div class="col-md-6">
-        <?= $form->field($model, 'nome')->textInput()->label('Nome') ?>
+        <?= $form->field($model, 'nome')->textInput(['placeholder' => 'Ex.: Lucas ou 2026001'])->label('Nome ou registro') ?>
     </div>
-    <div class="col-md-4">
-        <?= $form->field($model, 'grupoId')->widget(Select2::className(), [
+    <div class="col-md-6">
+        <?= $form->field($model, 'grupoId')->widget(Select2::class, [
             'data' => ArrayHelper::map($grupos, 'id', 'descricao'),
-            'options' => ['placeholder' => 'Selecione o grupo'],
-            'pluginOptions' => [
-                'allowClear' => true,
-            ]
+            'options' => ['placeholder' => 'Todos os grupos'],
+            'pluginOptions' => ['allowClear' => true],
         ])->label('Grupo') ?>
     </div>
 </div>
-<div class="row">
-    <div class="col-md-12">
-        <div class="form-group">
-            <?= Html::submitButton('<i class="fa fa-search-plus"></i> Filtrar', ['class' => 'btn btn-danger']) ?>
-            <?php if (!empty($params)) {
-                echo Html::a('<i class="fa fa-refresh"></i> Limpar Filtro', ['index'], ['class' => 'btn btn-default']);
-            } ?>
-        </div>
-    </div>
-</div>
+<?= UxHelper::botoesFiltro() ?>
 <?php ActiveForm::end() ?>
